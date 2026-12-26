@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>简笺</title>
+<style>
+/*__STYLE__*/
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar" id="topbar">
+    <div class="drag-zone" id="dragZone">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="7.2" cy="15.4" r="3.1" stroke="#fff" stroke-width="1.7"/><circle cx="16.8" cy="8.6" r="3.1" stroke="#fff" stroke-width="1.7"/><path d="M9.6 13.3l4.8-3.1" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </div>
+      <span class="top-title" id="topTitle">无标题</span>
+    </div>
+    <div class="top-actions">
+      <div class="fmt-group" id="fmtGroup" role="toolbar" aria-label="文本格式">
+        <button class="top-btn fmt-btn" id="boldBtn" type="button" title="加粗选中文本（**文字**）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5.5h5.2a3.3 3.3 0 010 6.6H7.5V5.5z"/><path d="M7.5 12.1h5.9a3.7 3.7 0 010 7.4H7.5v-7.4z"/></svg>
+          <span class="btn-label">加粗</span>
+        </button>
+        <button class="top-btn fmt-btn" id="italicBtn" type="button" title="斜体选中文本（*文字*）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 5.5h7M6.8 18.5h7M14.2 5.5l-4.4 13"/></svg>
+          <span class="btn-label">斜体</span>
+        </button>
+        <div class="fmt-wrap" id="tableWrap">
+          <button class="top-btn fmt-btn" id="tableBtn" type="button" title="插入表格" aria-haspopup="dialog" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="4.8" width="16.8" height="14.4" rx="2.1"/><path d="M3.6 9.6h16.8M3.6 14.4h16.8M9.6 4.8v14.4M14.4 4.8v14.4"/></svg>
+            <span class="btn-label">表格</span>
+          </button>
+          <div class="fmt-pop table-pop" id="tablePop" role="dialog" aria-label="插入表格" aria-hidden="true">
+            <div class="tp-title">插入表格</div>
+            <div class="tp-row">
+              <span class="tp-label">列数</span>
+              <div class="tp-stepper">
+                <button type="button" id="tpColsMinus" aria-label="减少列数">−</button>
+                <b id="tpColsVal">3</b>
+                <button type="button" id="tpColsPlus" aria-label="增加列数">＋</button>
+              </div>
+            </div>
+            <div class="tp-row">
+              <span class="tp-label">行数<small>含表头</small></span>
+              <div class="tp-stepper">
+                <button type="button" id="tpRowsMinus" aria-label="减少行数">−</button>
+                <b id="tpRowsVal">3</b>
+                <button type="button" id="tpRowsPlus" aria-label="增加行数">＋</button>
+              </div>
+            </div>
+            <div class="tp-grid" id="tpGrid" aria-hidden="true"></div>
+            <button class="tp-insert" id="tpInsert" type="button">插入表格</button>
+          </div>
+        </div>
+        <div class="fmt-wrap" id="headingWrap">
+          <button class="top-btn fmt-btn" id="headingBtn" type="button" title="设置标题级别" aria-haspopup="menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5.5v13M17.5 5.5v13M6 12h11.5"/></svg>
+            <span class="btn-label">标题</span>
+            <svg class="fmt-caret" viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.3 6.3L8 10l3.7-3.7"/></svg>
+          </button>
+          <div class="fmt-pop heading-menu" id="headingMenu" role="menu" aria-label="标题级别" aria-hidden="true">
+            <button type="button" role="menuitem" data-level="1"><span class="hm-tag">H1</span><span>一级标题</span></button>
+            <button type="button" role="menuitem" data-level="2"><span class="hm-tag">H2</span><span>二级标题</span></button>
+            <button type="button" role="menuitem" data-level="3"><span class="hm-tag">H3</span><span>三级标题</span></button>
+            <button type="button" role="menuitem" data-level="4"><span class="hm-tag">H4</span><span>四级标题</span></button>
+            <button type="button" role="menuitem" data-level="5"><span class="hm-tag">H5</span><span>五级标题</span></button>
+          </div>
+        </div>
+      </div>
+      <button class="top-btn" id="graphBtn" type="button" title="查看笔记关系图">
+        <svg class="ico-graph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6.5" r="2.4"/><circle cx="18" cy="7" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8.1 7.5l2.6 8.1M15.9 8l-2.6 7.7M8.4 6.5h7.2"/></svg>
+        <svg class="ico-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M14.5 6.5L9 12l5.5 5.5"/><path d="M9.5 12h10"/></svg>
+        <span class="btn-label">关系图</span>
+      </button>
+      <button class="top-btn" id="sourceBtn" type="button" aria-pressed="false" title="切换纯源码格式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7L3.8 12l4.7 5M15.5 7l4.7 5-4.7 5M13.6 4.8l-3.2 14.4"/></svg>
+        <span class="btn-label">纯源码</span>
+      </button>
+      <button class="top-btn" id="readBtn" type="button" aria-pressed="false" title="阅读模式（纯预览）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.4 5.4 8.2 5 5 5v12.6c3.2 0 5.4.4 7 1.6 1.6-1.2 3.8-1.6 7-1.6V5c-3.2 0-5.4.4-7 1.6z"/><path d="M12 6.6v12.6"/></svg>
+        <span class="btn-label">阅读</span>
+      </button>
+      <button class="top-btn icon-only" id="vaultBtn" type="button" title="更换笔记库" aria-label="更换笔记库">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1.08-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1.08 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+      <div class="win-sep" aria-hidden="true"></div>
+      <div class="win-controls">
+        <button class="win-btn" id="winMin" type="button" title="最小化" aria-label="最小化">
+          <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.2h10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+        </button>
+        <button class="win-btn" id="winMax" type="button" title="最大化" aria-label="最大化">
+          <svg class="ico-max" viewBox="0 0 16 16" width="12" height="12" fill="none"><rect x="3.2" y="3.2" width="9.6" height="9.6" rx="1.2" stroke="currentColor" stroke-width="1.25"/></svg>
+          <svg class="ico-restore" viewBox="0 0 16 16" width="12" height="12" fill="none" style="display:none"><rect x="2.8" y="5" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M5.3 5V3.8c0-.5.4-.8.9-.8h6c.5 0 .9.4.9.9v6c0 .5-.4.9-.9.9h-1" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <button class="win-btn close" id="winClose" type="button" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="edge-pill" id="edgePill" aria-hidden="true"></div>
+  <div class="edge-pill edge-pill-right" id="edgePillRight" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="笔记栏">
+    <div class="sb-head">
+      <div class="sb-brand">简笺 <small>NOTES</small></div>
+      <button class="icon-btn" id="pinBtn" type="button" title="固定侧栏" aria-label="固定侧栏" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 4.5h5.6l-.9 4.7 2.8 2.6v1.1H7.3v-1.1l2.8-2.6-.9-4.7z"/><path d="M12 12.9v6.6"/></svg>
+      </button>
+    </div>
+    <div class="sb-new-wrap">
+      <button class="new-btn" id="newNoteBtn" type="button">
+        <span class="plus" aria-hidden="true">+</span>
+        <span>新建笔记</span>
+        <kbd>Ctrl N</kbd>
+      </button>
+    </div>
+    <div class="sb-label"><span>全部笔记</span><span id="noteCount">0 篇</span></div>
+    <div class="note-list" id="noteList"></div>
+    <div class="sb-foot" id="sbFoot">保存在本机 · 自动同步</div>
+  </aside>
+
+  <aside class="sidebar sidebar-right" id="outlineSidebar" aria-label="大纲">
+    <div class="sb-head">
+      <div class="sb-brand">大纲 <small>OUTLINE</small></div>
+      <button class="icon-btn" id="outlinePinBtn" type="button" title="固定大纲" aria-label="固定大纲" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 4.5h5.6l-.9 4.7 2.8 2.6v1.1H7.3v-1.1l2.8-2.6-.9-4.7z"/><path d="M12 12.9v6.6"/></svg>
+      </button>
+    </div>
+    <div class="sb-new-wrap">
+      <div class="sb-current" title="当前笔记">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5h14M5 12h14M5 17.5h9"/></svg>
+        <span class="sb-current-title" id="outlineNoteTitle">无标题</span>
+      </div>
+    </div>
+    <div class="sb-label"><span>标题</span><span id="outlineCount">0 个</span></div>
+    <div class="outline-list" id="outlineList"></div>
+    <div class="sb-foot" id="outlineFoot">点击标题跳到对应位置</div>
+  </aside>
+
+  <main class="main" id="main">
+    <article class="paper" id="paper">
+      <input class="title-input" id="titleInput" type="text" placeholder="无标题" maxlength="100" autocomplete="off" spellcheck="false" aria-label="笔记标题">
+      <div class="workbench" id="workbench">
+        <section class="pane source-pane">
+          <div class="pane-head"><span>Markdown</span></div>
+          <textarea class="source-editor" id="sourceEditor" spellcheck="false" placeholder="开始写 Markdown… 输入 [[标题]] 可双向链接" aria-label="Markdown 源码"></textarea>
+        </section>
+        <section class="pane preview-pane">
+          <div class="pane-head"><span>预览</span></div>
+          <div class="preview-body prose" id="previewBody" aria-label="Markdown 预览"></div>
+        </section>
+      </div>
+      <section class="backlinks" id="backlinks" aria-label="反向链接"></section>
+    </article>
+  </main>
+
+  <section class="graph-view" id="graphView" aria-label="关系图">
+    <div class="graph-head">
+      <h2>关系图</h2>
+      <p><span class="graph-current" id="graphCurrentName">全部笔记</span><span class="graph-dot">·</span><span id="graphMeta">0 篇笔记 · 0 条链接</span></p>
+    </div>
+    <div class="graph-tools">
+      <button class="ghost-btn" id="graphManageBtn" type="button" title="管理多个关系图">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 7h16.4M3.8 12h16.4M3.8 17h9.2"/><circle cx="17.6" cy="17" r="2.2"/></svg>
+        管理关系图
+      </button>
+      <button class="ghost-btn" id="graphCenterBtn" type="button" title="让关系图居中">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>
+        居中
+      </button>
+      <button class="ghost-btn" id="graphResetBtn" type="button" title="重新排布所有节点">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8.5A7.5 7.5 0 105.2 10"/><path d="M4.5 5.5v4.7h4.7"/></svg>
+        重置布局
+      </button>
+    </div>
+    <canvas id="graphCanvas"></canvas>
+    <div class="graph-empty" id="graphEmpty">
+      <div class="ge-icon">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="12" cy="17.5" r="2.2"/><path d="M8 8l3 7.5M16 9.2l-2.8 6.5"/></svg>
+      </div>
+      <div><b id="graphEmptyTitle">还没有可以连线的内容</b><br><span id="graphEmptyHint">写下第一篇笔记，再用 [[标题]] 把两篇笔记连起来</span></div>
+    </div>
+    <div class="graph-hint">拖动节点 · 拖动空白平移 · 滚轮缩放 · 点击打开笔记</div>
+    <div class="graph-tip" id="graphTip"></div>
+  </section>
+
+  <div class="graph-manager" id="graphManager" aria-hidden="true">
+    <div class="gm-backdrop" id="gmBackdrop"></div>
+    <div class="gm-panel" role="dialog" aria-modal="true" aria-labelledby="gmTitle">
+      <div class="gm-head">
+        <div>
+          <h3 id="gmTitle">管理关系图</h3>
+          <p>把不同的笔记组合保存成独立的关系图，随时切换。</p>
+        </div>
+        <button class="gm-close" id="gmCloseBtn" type="button" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <div class="gm-body">
+        <aside class="gm-side">
+          <div class="gm-side-head"><span>我的关系图</span><span id="gmCount">1 张</span></div>
+          <div class="gm-list" id="gmList"></div>
+          <button class="gm-new-btn" id="gmNewBtn" type="button"><span>＋</span> 新建关系图</button>
+        </aside>
+        <section class="gm-editor" id="gmEditor">
+          <div class="gm-editor-head">
+            <div class="gm-editor-title" id="gmEditTitle">全部笔记</div>
+            <span class="gm-badge" id="gmEditBadge">当前打开</span>
+          </div>
+          <div class="gm-field">
+            <span class="gm-field-label">名称</span>
+            <input class="gm-name-input" id="gmNameInput" type="text" maxlength="30" placeholder="给关系图起个名字" autocomplete="off" spellcheck="false">
+            <div class="gm-err" id="gmErr"></div>
+          </div>
+          <div class="gm-field">
+            <span class="gm-field-label">包含笔记</span>
+            <div class="gm-seg" id="gmScopeSeg">
+              <button type="button" data-scope="all">全部笔记</button>
+              <button type="button" data-scope="pick">选择笔记</button>
+            </div>
+          </div>
+          <div class="gm-pick" id="gmPick">
+            <div class="gm-pick-bar">
+              <input class="gm-search" id="gmNoteSearch" type="text" placeholder="搜索笔记…" autocomplete="off" spellcheck="false">
+              <button type="button" class="gm-mini" id="gmSelectAll">全选</button>
+              <button type="button" class="gm-mini" id="gmSelectNone">清空</button>
+            </div>
+            <div class="gm-pick-meta"><span id="gmPickedCount">已选 0 / 0</span><span>只显示当前笔记库里已有的笔记</span></div>
+            <div class="gm-notes" id="gmNotes"></div>
+          </div>
+          <div class="gm-foot">
+            <button type="button" class="gm-danger" id="gmDeleteBtn">删除关系图</button>
+            <div class="gm-foot-right">
+              <button type="button" class="gm-ghost" id="gmSaveBtn">保存</button>
+              <button type="button" class="gm-primary" id="gmOpenBtn">打开此图</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="vault-gate" id="vaultGate" aria-label="选择笔记库">
+    <div class="vg-inner">
+      <div class="vg-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="7.2" cy="15.4" r="3.1" stroke="#fff" stroke-width="1.7"/><circle cx="16.8" cy="8.6" r="3.1" stroke="#fff" stroke-width="1.7"/><path d="M9.6 13.3l4.8-3.1" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </div>
+      <h1>选择笔记库</h1>
+      <p class="vg-desc">选一个文件夹，笔记会以 Markdown 文件保存在里面。</p>
+      <p class="vg-warn" id="vgWarn"></p>
+      <button class="vg-btn" id="chooseVaultBtn" type="button">选择文件夹</button>
+      <p class="vg-hint">之后可随时点击右上角的小齿轮更换位置</p>
+    </div>
+  </section>
+
+  <div class="saved-tag" id="savedTag" aria-live="polite">已保存</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastAction" type="button">撤销</button>
+  </div>
+
+  <div id="boot" aria-hidden="true">
+    <div class="boot-mark">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="7.2" cy="15.4" r="3.1" stroke="#fff" stroke-width="1.7"/><circle cx="16.8" cy="8.6" r="3.1" stroke="#fff" stroke-width="1.7"/><path d="M9.6 13.3l4.8-3.1" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+</div>
+<script>
+/*__MARKED__*/
+</script>
+<script>
+/*__PURIFY__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>
